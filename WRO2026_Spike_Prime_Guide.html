@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WRO 2026 – Heritage Heroes Bot Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --card: #111827;
+    --card2: #161e2e;
+    --accent: #00d4ff;
+    --accent2: #ff6b35;
+    --accent3: #7c3aed;
+    --green: #10b981;
+    --yellow: #f59e0b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --border: rgba(0,212,255,0.2);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Exo 2', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #0a0e1a 0%, #0d1b3e 50%, #0a0e1a 100%);
+    padding: 60px 20px 40px;
+    text-align: center;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at center, rgba(0,212,255,0.05) 0%, transparent 60%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:0.5} 50%{opacity:1} }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(0,212,255,0.1);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    font-family: 'Orbitron', monospace;
+  }
+  .hero h1 {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(28px, 6vw, 56px);
+    font-weight: 900;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, #fff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .hero-sub {
+    font-size: 18px;
+    color: var(--accent2);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .hero p {
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 15px;
+  }
+
+  /* Nav Tabs */
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 24px 20px 0;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0;
+  }
+  .tab-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 10px 20px;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    font-family: 'Exo 2', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.3s;
+    border-bottom: none;
+    margin-bottom: -1px;
+  }
+  .tab-btn:hover { color: var(--accent); border-color: var(--accent); }
+  .tab-btn.active {
+    background: var(--card);
+    color: var(--accent);
+    border-color: var(--accent);
+    border-bottom: 2px solid var(--card);
+  }
+
+  /* Content */
+  .content { display: none; padding: 30px 20px; max-width: 960px; margin: 0 auto; }
+  .content.active { display: block; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+  /* Section Headings */
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 22px;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--accent), transparent);
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--accent);
+  }
+  .card.orange::before { background: var(--accent2); }
+  .card.purple::before { background: var(--accent3); }
+  .card.green::before { background: var(--green); }
+  .card.yellow::before { background: var(--yellow); }
+
+  .card h3 {
+    font-family: 'Orbitron', monospace;
+    font-size: 15px;
+    margin-bottom: 12px;
+    color: var(--accent);
+  }
+  .card.orange h3 { color: var(--accent2); }
+  .card.purple h3 { color: #a78bfa; }
+  .card.green h3 { color: var(--green); }
+  .card.yellow h3 { color: var(--yellow); }
+
+  /* Step Cards */
+  .step {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px 20px 70px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .step-num {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--accent), var(--accent3));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Orbitron', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: #000;
+  }
+  .step h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; color: #fff; }
+  .step p { color: var(--muted); font-size: 14px; }
+  .step ul { color: var(--muted); font-size: 14px; margin-left: 18px; margin-top: 6px; }
+  .step ul li { margin-bottom: 4px; }
+
+  /* Robot Visual */
+  .robot-diagram {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .robot-svg-container {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* Parts Table */
+  .parts-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .parts-table th {
+    background: rgba(0,212,255,0.1);
+    color: var(--accent);
+    padding: 12px 16px;
+    text-align: left;
+    font-family: 'Orbitron', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--border);
+  }
+  .parts-table td {
+    padding: 10px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: var(--text);
+  }
+  .parts-table tr:hover td { background: rgba(0,212,255,0.03); }
+  .qty-badge {
+    background: rgba(0,212,255,0.15);
+    color: var(--accent);
+    border-radius: 6px;
+    padding: 2px 10px;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .purpose-chip {
+    background: rgba(255,107,53,0.15);
+    color: var(--accent2);
+    border-radius: 6px;
+    padding: 2px 10px;
+    font-size: 12px;
+  }
+
+  /* Score Board */
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .score-card {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+  .score-pts {
+    font-family: 'Orbitron', monospace;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--accent);
+  }
+  .score-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* Code Block */
+  .code-block {
+    background: #060910;
+    border: 1px solid rgba(0,212,255,0.15);
+    border-radius: 10px;
+    padding: 20px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: #7dd3fc;
+    overflow-x: auto;
+    margin: 12px 0;
+    line-height: 1.8;
+  }
+  .code-comment { color: #475569; }
+  .code-keyword { color: #c084fc; }
+  .code-string { color: #86efac; }
+  .code-num { color: #fb923c; }
+
+  /* Tips */
+  .tip {
+    background: rgba(16,185,129,0.08);
+    border: 1px solid rgba(16,185,129,0.3);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-size: 14px;
+    color: #6ee7b7;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .tip-icon { font-size: 18px; flex-shrink: 0; }
+
+  .warning {
+    background: rgba(245,158,11,0.08);
+    border: 1px solid rgba(245,158,11,0.3);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-size: 14px;
+    color: #fcd34d;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  /* Progress bar */
+  .prog-bar { background: rgba(255,255,255,0.08); border-radius: 99px; height: 8px; margin-top: 8px; overflow: hidden; }
+  .prog-fill { height: 100%; border-radius: 99px; background: linear-gradient(to right, var(--accent), var(--accent3)); }
+
+  /* Grid 2 col */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media(max-width:600px){ .grid2{grid-template-columns:1fr;} }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+  }
+  footer span { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">WRO 2026 · Junior · RoboMission</div>
+  <h1>Heritage Heroes</h1>
+  <p class="hero-sub">LEGO Spike Prime – Complete Bot Construction Guide</p>
+  <p>Shuruaat se ant tak — aapka robot banana ka step-by-step guide</p>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('overview')">🏆 Overview</button>
+  <button class="tab-btn" onclick="showTab('parts')">🔩 Parts List</button>
+  <button class="tab-btn" onclick="showTab('build')">🔧 Construction</button>
+  <button class="tab-btn" onclick="showTab('sensors')">📡 Sensors</button>
+  <button class="tab-btn" onclick="showTab('code')">💻 Code Logic</button>
+  <button class="tab-btn" onclick="showTab('strategy')">🎯 Strategy</button>
+</div>
+
+<!-- TAB 1: OVERVIEW -->
+<div id="overview" class="content active">
+  <p class="section-title">Mission Score Overview</p>
+  <div class="score-grid">
+    <div class="score-card">
+      <div class="score-pts">60</div>
+      <div class="score-label">Artefacts Museum</div>
+    </div>
+    <div class="score-card">
+      <div class="score-pts">50</div>
+      <div class="score-label">Yellow Towers</div>
+    </div>
+    <div class="score-card">
+      <div class="score-pts">40</div>
+      <div class="score-label">Visitors Guide</div>
+    </div>
+    <div class="score-card">
+      <div class="score-pts">30</div>
+      <div class="score-label">Red Towers</div>
+    </div>
+    <div class="score-card">
+      <div class="score-pts">30</div>
+      <div class="score-label">Bonus Points</div>
+    </div>
+    <div class="score-card">
+      <div class="score-pts" style="color:var(--accent2)">20</div>
+      <div class="score-label">Dirt Cleaning</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🤖 Robot Ka Main Design Concept</h3>
+    <p>WRO 2026 Junior ke liye aapko ek <strong>Differential Drive robot</strong> banana hai jo:</p>
+    <ul style="margin-left:20px; margin-top:10px; color:var(--muted); font-size:14px;">
+      <li style="margin-bottom:6px">Objects pick & place kar sake (artefacts, tower tops)</li>
+      <li style="margin-bottom:6px">Visitors ko push karke unke colored zone mein le jaaye</li>
+      <li style="margin-bottom:6px">Dirt particles ko cobblestone se sweep out kare</li>
+      <li style="margin-bottom:6px">Barriers & parrot ko touch na kare</li>
+    </ul>
+  </div>
+
+  <div class="grid2">
+    <div class="card orange">
+      <h3>⚡ Bot Type</h3>
+      <p style="color:var(--muted); font-size:14px">2-wheel differential drive + caster wheel. Gripper arm aagey. Sweeper side mein optional.</p>
+    </div>
+    <div class="card green">
+      <h3>📐 Recommended Size</h3>
+      <p style="color:var(--muted); font-size:14px">Start position mein fit rahe: approx <strong>25×25×22 cm</strong>. Compact rakho taaki maneuvering aasaan ho.</p>
+    </div>
+  </div>
+
+  <div class="tip">
+    <span class="tip-icon">💡</span>
+    <span><strong>Pro Tip:</strong> LEGO Spike Prime set #45678 sabse zyada use hota hai WRO ke liye. Agar aapke paas zyada parts hain toh extra gripper mechanism banana asaan hoga.</span>
+  </div>
+</div>
+
+<!-- TAB 2: PARTS LIST -->
+<div id="parts" class="content">
+  <p class="section-title">LEGO Spike Prime – Parts Checklist</p>
+
+  <div class="card" style="padding:0; overflow:hidden">
+    <table class="parts-table">
+      <thead>
+        <tr>
+          <th>Part / Component</th>
+          <th>Qty</th>
+          <th>Use</th>
+          <th>Port</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>🧠 Spike Prime Hub (45678)</td>
+          <td><span class="qty-badge">1</span></td>
+          <td><span class="purpose-chip">Brain / Controller</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>⚙️ Large Motor (45602)</td>
+          <td><span class="qty-badge">2</span></td>
+          <td><span class="purpose-chip">Left & Right Drive</span></td>
+          <td>A, B</td>
+        </tr>
+        <tr>
+          <td>⚙️ Medium Motor (45603)</td>
+          <td><span class="qty-badge">2</span></td>
+          <td><span class="purpose-chip">Gripper Up/Down + Open/Close</span></td>
+          <td>C, D</td>
+        </tr>
+        <tr>
+          <td>🎨 Color Sensor (45605)</td>
+          <td><span class="qty-badge">2</span></td>
+          <td><span class="purpose-chip">Line/Color Detection</span></td>
+          <td>E, F</td>
+        </tr>
+        <tr>
+          <td>📏 Distance Sensor (45604)</td>
+          <td><span class="qty-badge">1</span></td>
+          <td><span class="purpose-chip">Object / Wall Detection</span></td>
+          <td>F</td>
+        </tr>
+        <tr>
+          <td>🔵 Force Sensor (45606)</td>
+          <td><span class="qty-badge">1</span></td>
+          <td><span class="purpose-chip">Gripper Press Detection</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>🔴 Large Wheels (88517)</td>
+          <td><span class="qty-badge">2</span></td>
+          <td><span class="purpose-chip">Main Drive Wheels</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>⚪ Small Caster Ball Wheel</td>
+          <td><span class="qty-badge">1</span></td>
+          <td><span class="purpose-chip">Rear Balance</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>🟫 Technic Beams (various)</td>
+          <td><span class="qty-badge">Many</span></td>
+          <td><span class="purpose-chip">Chassis Frame</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>🔗 Axles, Pins, Connectors</td>
+          <td><span class="qty-badge">Many</span></td>
+          <td><span class="purpose-chip">Assembly</span></td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warning">
+    <span class="tip-icon">⚠️</span>
+    <span><strong>Note:</strong> Spike Prime standard kit mein 1 Large Motor, 2 Medium Motors, 1 Color Sensor aur 1 Distance Sensor aata hai. Competition ke liye aapko <strong>extra motors/sensors</strong> chahiye honge — apne school/team se check karo.</span>
+  </div>
+</div>
+
+<!-- TAB 3: CONSTRUCTION STEPS -->
+<div id="build" class="content">
+  <p class="section-title">Step-by-Step Construction</p>
+
+  <!-- Robot Diagram SVG -->
+  <div class="robot-diagram">
+    <div class="robot-svg-container">
+      <svg viewBox="0 0 500 360" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:500px">
+        <!-- Background -->
+        <rect width="500" height="360" fill="#060910" rx="12"/>
+
+        <!-- WHEELS -->
+        <ellipse cx="120" cy="230" rx="40" ry="40" fill="#1e293b" stroke="#00d4ff" stroke-width="2"/>
+        <ellipse cx="120" cy="230" rx="25" ry="25" fill="#0f172a" stroke="#00d4ff" stroke-width="1"/>
+        <ellipse cx="380" cy="230" rx="40" ry="40" fill="#1e293b" stroke="#00d4ff" stroke-width="2"/>
+        <ellipse cx="380" cy="230" rx="25" ry="25" fill="#0f172a" stroke="#00d4ff" stroke-width="1"/>
+
+        <!-- CASTER WHEEL (back) -->
+        <ellipse cx="250" cy="295" rx="18" ry="18" fill="#1e293b" stroke="#7c3aed" stroke-width="2"/>
+        <text x="250" y="300" fill="#7c3aed" font-size="9" text-anchor="middle" font-family="Orbitron">CSTR</text>
+
+        <!-- CHASSIS BASE -->
+        <rect x="100" y="185" width="300" height="50" fill="#0d1b3e" stroke="#00d4ff" stroke-width="1.5" rx="6"/>
+
+        <!-- HUB (Brain) -->
+        <rect x="170" y="120" width="160" height="80" fill="#111827" stroke="#00d4ff" stroke-width="2" rx="8"/>
+        <text x="250" y="150" fill="#00d4ff" font-size="11" text-anchor="middle" font-family="Orbitron" font-weight="bold">SPIKE PRIME</text>
+        <text x="250" y="168" fill="#7dd3fc" font-size="9" text-anchor="middle" font-family="Exo 2">HUB</text>
+        <!-- LED display sim -->
+        <rect x="210" y="175" width="80" height="20" fill="#060910" rx="3" stroke="#00d4ff" stroke-width="0.5"/>
+        <text x="250" y="188" fill="#00d4ff" font-size="8" text-anchor="middle" font-family="Courier New">[ STATUS OK ]</text>
+
+        <!-- GRIPPER ARM -->
+        <rect x="200" y="60" width="100" height="18" fill="#1e293b" stroke="#ff6b35" stroke-width="2" rx="4"/>
+        <text x="250" y="74" fill="#ff6b35" font-size="9" text-anchor="middle" font-family="Orbitron">GRIPPER ARM</text>
+        <!-- Gripper claws -->
+        <rect x="195" y="40" width="18" height="22" fill="#1e293b" stroke="#ff6b35" stroke-width="1.5" rx="3"/>
+        <rect x="287" y="40" width="18" height="22" fill="#1e293b" stroke="#ff6b35" stroke-width="1.5" rx="3"/>
+        <line x1="200" y1="60" x2="200" y2="78" stroke="#ff6b35" stroke-width="1"/>
+        <line x1="300" y1="60" x2="300" y2="78" stroke="#ff6b35" stroke-width="1"/>
+
+        <!-- COLOR SENSORS (bottom) -->
+        <rect x="145" y="240" width="30" height="16" fill="#10b981" rx="4" opacity="0.8"/>
+        <text x="160" y="251" fill="#fff" font-size="7" text-anchor="middle" font-family="Exo 2">COL</text>
+        <rect x="325" y="240" width="30" height="16" fill="#10b981" rx="4" opacity="0.8"/>
+        <text x="340" y="251" fill="#fff" font-size="7" text-anchor="middle" font-family="Exo 2">COL</text>
+
+        <!-- DISTANCE SENSOR (front) -->
+        <rect x="215" y="108" width="70" height="16" fill="#f59e0b" rx="4" opacity="0.8"/>
+        <text x="250" y="120" fill="#000" font-size="8" text-anchor="middle" font-family="Exo 2" font-weight="bold">DISTANCE</text>
+
+        <!-- Labels -->
+        <text x="75" y="228" fill="#94a3b8" font-size="9" text-anchor="middle" font-family="Exo 2">L MOTOR</text>
+        <text x="75" y="245" fill="#94a3b8" font-size="9" text-anchor="middle" font-family="Exo 2">Port A</text>
+        <text x="425" y="228" fill="#94a3b8" font-size="9" text-anchor="middle" font-family="Exo 2">R MOTOR</text>
+        <text x="425" y="245" fill="#94a3b8" font-size="9" text-anchor="middle" font-family="Exo 2">Port B</text>
+
+        <!-- Arrows -->
+        <defs>
+          <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+            <polygon points="0 0, 6 3, 0 6" fill="#00d4ff"/>
+          </marker>
+        </defs>
+        <line x1="160" y1="110" x2="170" y2="160" stroke="#00d4ff" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+
+        <text x="250" y="345" fill="#475569" font-size="10" text-anchor="middle" font-family="Exo 2">WRO 2026 Heritage Heroes – Front View Diagram</text>
+      </svg>
+    </div>
+    <p style="color:var(--muted); font-size:12px; margin-top:10px">⬆️ Ye bot ka simplified front view diagram hai. Actual build mein measurements adjust karo.</p>
+  </div>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <h4>CHASSIS (Base Frame) Banao</h4>
+    <p>Pehle robot ki neenv banaao. 2 parallel technic beams layo aur unhe cross-beams se jodo.</p>
+    <ul>
+      <li>2× Technic Beam 15-hole (ya 13-hole) parallel rakhо — yeh left/right side honge</li>
+      <li>3× Technic Beam 7-hole cross mein lagao (front, middle, back)</li>
+      <li>Width: approx 18–20 studs (jo 14–16 cm ho) — wheels ke liye space chahiye</li>
+      <li>Frame rigid aur strong banao — zyada pins use karo</li>
+    </ul>
+  </div>
+
+  <div class="step">
+    <div class="step-num">2</div>
+    <h4>Drive Motors + Wheels Lagao</h4>
+    <p>Dono Large Motors ko chassis ke baaye aur daaye side mein mount karo.</p>
+    <ul>
+      <li>Left Large Motor → Port A — chassis ke left side beam par mount karo</li>
+      <li>Right Large Motor → Port B — chassis ke right side beam par mount karo</li>
+      <li>Dono Large Wheels (88517) directly motors ke axle par lagao</li>
+      <li>Wheel height aisa rakho ke chassis floor se 2–3 cm upar ho</li>
+      <li>Rear mein 1 caster ball wheel lagao balance ke liye (back beam ke center mein)</li>
+    </ul>
+  </div>
+
+  <div class="step">
+    <div class="step-num">3</div>
+    <h4>Spike Prime Hub Mount Karo</h4>
+    <p>Hub ko chassis ke center-top mein secure lagao.</p>
+    <ul>
+      <li>Hub ko 4 corner holes se beam par fix karo (pins se)</li>
+      <li>Hub ki orientation aisi rakho ke ports aasaani se accessible hoon</li>
+      <li>Port A aur B side ki taraf face karein (motors ke liye)</li>
+      <li>Ports C, D, E, F front/top accessible rakho (arm aur sensors)</li>
+    </ul>
+  </div>
+
+  <div class="step">
+    <div class="step-num">4</div>
+    <h4>Gripper Arm Build Karo (Sabse Important!)</h4>
+    <p>Yeh arm artefacts aur tower tops uthayega. 2 medium motors lagenge.</p>
+    <ul>
+      <li><strong>Motor C (Lift Motor):</strong> Arm ko upar/neeche move karega — Hub ke front mein lagao</li>
+      <li><strong>Motor D (Gripper Motor):</strong> Claws open/close karega</li>
+      <li>Arm ki length: approx 10–12 cm (taaki field objects tak pahunch sake)</li>
+      <li>Claw design: 2 symmetrical pieces jo object ko dono taraf se pakde</li>
+      <li>Claw opening: approx 4–5 cm (artefacts 3–4 cm wide hote hain)</li>
+      <li>Arm ko robot ke front center mein mount karo</li>
+    </ul>
+  </div>
+
+  <div class="step">
+    <div class="step-num">5</div>
+    <h4>Color Sensors Lagao (Line Tracking)</h4>
+    <p>2 color sensors neeche lagao — line following ke liye.</p>
+    <ul>
+      <li>Dono sensors chassis ke bottom front mein, 3–4 cm apart lagao</li>
+      <li>Sensors ka munh neeche (mat ki taraf) face kare</li>
+      <li>Floor se height: approx 5–8 mm (bahut neeche ya upar nahi)</li>
+      <li>Left sensor → Port E | Right sensor → Port F</li>
+      <li>Sensor wires neatly zip-tie ya clip se secure karo</li>
+    </ul>
+  </div>
+
+  <div class="step">
+    <div class="step-num">6</div>
+    <h4>Distance Sensor Lagao (Front)</h4>
+    <p>Robot ke agey distance sensor lagao taake objects aur walls detect ho sakein.</p>
+    <ul>
+      <li>Hub ke front face par ya arm ke upar mount karo</li>
+      <li>Sensor ka munh seedha aagey face kare</li>
+      <li>Height: approx game object ke center level par (5–8 cm floor se)</li>
+      <li>Distance sensor → Port (koi bhi bacha hua port)</li>
+    </ul>
+  </div>
+
+  <div class="step">
+    <div class="step-num">7</div>
+    <h4>Wire Management aur Final Check</h4>
+    <p>Sab wires ko clean aur secure karo taake run mein koi wire fanse nahi.</p>
+    <ul>
+      <li>Motor wires (A, B, C, D) hub ke ports mein properly push karo</li>
+      <li>Sensor wires (E, F) bottom se route karo</li>
+      <li>Loose wires ko chassis beams ke saath clip/zip-tie karo</li>
+      <li>Robot ko haath mein pakad ke move karo — koi loose part check karo</li>
+      <li>Final size check: 25×25×25 cm se bada nahi hona chahiye</li>
+    </ul>
+  </div>
+
+  <div class="tip">
+    <span class="tip-icon">🔧</span>
+    <span><strong>Build Tip:</strong> Gripper arm sabse zyada practice maangta hai. Pehle chassis aur drive system complete karo, program karo, test karo. Phir arm add karo step by step.</span>
+  </div>
+</div>
+
+<!-- TAB 4: SENSORS -->
+<div id="sensors" class="content">
+  <p class="section-title">Sensor Configuration</p>
+
+  <div class="grid2">
+    <div class="card green">
+      <h3>🎨 Color Sensor (×2)</h3>
+      <p style="color:var(--muted); font-size:14px">Line following aur colored zones detect karne ke liye. Dono neeche lagao, 3–4 cm apart.</p>
+      <div style="margin-top:12px; font-size:13px; color:var(--text)">
+        <div><strong>Left:</strong> Port E</div>
+        <div><strong>Right:</strong> Port F</div>
+        <div style="color:var(--muted); margin-top:6px">Colors detect: Red, Blue, Green, Black, Yellow, White</div>
+      </div>
+    </div>
+    <div class="card yellow">
+      <h3>📏 Distance Sensor (×1)</h3>
+      <p style="color:var(--muted); font-size:14px">Obstacles, walls aur objects detect karna. Robot ke front center mein lagao.</p>
+      <div style="margin-top:12px; font-size:13px; color:var(--text)">
+        <div><strong>Port:</strong> Any free port</div>
+        <div style="color:var(--muted); margin-top:6px">Range: 3cm – 200cm. Use karo: 8–15cm detection zone for objects</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card purple">
+    <h3>🧠 Hub Built-in Sensors</h3>
+    <p style="color:var(--muted); font-size:14px; margin-bottom:12px">Spike Prime Hub mein already built-in sensors hain:</p>
+    <ul style="color:var(--muted); font-size:14px; margin-left:18px;">
+      <li style="margin-bottom:6px"><strong style="color:#c4b5fd">Gyroscope:</strong> Robot ka angle track karo — exact 90° aur 180° turns ke liye zaroori</li>
+      <li style="margin-bottom:6px"><strong style="color:#c4b5fd">Accelerometer:</strong> Movement detect karna</li>
+      <li style="margin-bottom:6px"><strong style="color:#c4b5fd">Yaw angle:</strong> Turn correction ke liye use karo</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>📡 Sensor Placement Diagram</h3>
+    <svg viewBox="0 0 400 200" style="width:100%; max-width:400px; display:block; margin:0 auto">
+      <rect width="400" height="200" fill="#060910" rx="8"/>
+      <!-- Robot top view -->
+      <rect x="120" y="50" width="160" height="120" fill="#111827" stroke="#00d4ff" stroke-width="1.5" rx="8"/>
+      <text x="200" y="115" fill="#475569" font-size="10" text-anchor="middle" font-family="Exo 2">CHASSIS (Top View)</text>
+      <!-- Left wheel -->
+      <rect x="85" y="65" width="38" height="90" fill="#1e293b" stroke="#00d4ff" stroke-width="1" rx="4"/>
+      <text x="104" y="112" fill="#00d4ff" font-size="8" text-anchor="middle" font-family="Exo 2" transform="rotate(-90,104,112)">L WHEEL</text>
+      <!-- Right wheel -->
+      <rect x="277" y="65" width="38" height="90" fill="#1e293b" stroke="#00d4ff" stroke-width="1" rx="4"/>
+      <text x="296" y="112" fill="#00d4ff" font-size="8" text-anchor="middle" font-family="Exo 2" transform="rotate(-90,296,112)">R WHEEL</text>
+      <!-- Color sensors (bottom front) -->
+      <rect x="152" y="158" width="22" height="14" fill="#10b981" rx="3"/>
+      <text x="163" y="168" fill="#fff" font-size="7" text-anchor="middle" font-family="Exo 2">CL</text>
+      <rect x="226" y="158" width="22" height="14" fill="#10b981" rx="3"/>
+      <text x="237" y="168" fill="#fff" font-size="7" text-anchor="middle" font-family="Exo 2">CR</text>
+      <!-- Distance sensor front center -->
+      <rect x="176" y="30" width="48" height="22" fill="#f59e0b" rx="4"/>
+      <text x="200" y="44" fill="#000" font-size="8" text-anchor="middle" font-family="Exo 2" font-weight="bold">DIST</text>
+      <!-- Caster back -->
+      <ellipse cx="200" cy="185" rx="14" ry="14" fill="#1e293b" stroke="#7c3aed" stroke-width="1.5"/>
+      <!-- Arrow front -->
+      <polygon points="200,18 193,30 207,30" fill="#00d4ff"/>
+      <text x="200" y="14" fill="#00d4ff" font-size="9" text-anchor="middle" font-family="Exo 2">FRONT</text>
+      <!-- Labels -->
+      <text x="152" y="193" fill="#10b981" font-size="8" text-anchor="middle" font-family="Exo 2">Color L (E)</text>
+      <text x="248" y="193" fill="#10b981" font-size="8" text-anchor="middle" font-family="Exo 2">Color R (F)</text>
+    </svg>
+  </div>
+
+  <div class="tip">
+    <span class="tip-icon">💡</span>
+    <span><strong>Calibration Zaroori Hai!</strong> Competition shuru hone se pehle color sensors ko game mat par calibrate karo. White = maximum, Black = minimum. Threshold value ~40–60% ke beech rakho.</span>
+  </div>
+</div>
+
+<!-- TAB 5: CODE LOGIC -->
+<div id="code" class="content">
+  <p class="section-title">Programming Logic (Spike Prime Python/MicroPython)</p>
+
+  <div class="card orange">
+    <h3>⚡ Programming Language Choice</h3>
+    <p style="color:var(--muted); font-size:14px">Spike Prime 3 options deta hai: <strong style="color:#fff">Word Blocks, Python (Scratch-based), aur MicroPython</strong>. Competition ke liye <strong style="color:#ff6b35">Python ya MicroPython</strong> recommend hai — zyada control milta hai.</p>
+  </div>
+
+  <div class="section-title" style="font-size:16px; margin-top:8px">Basic Movement Functions</div>
+  <div class="code-block">
+<span class="code-comment"># ---- WRO 2026 Heritage Heroes - Main Bot Code ----</span>
+<span class="code-keyword">from</span> hub <span class="code-keyword">import</span> port
+<span class="code-keyword">import</span> motor, motor_pair, color_sensor, distance_sensor
+<span class="code-keyword">import</span> runloop, time
+
+<span class="code-comment"># Motor setup</span>
+LEFT_MOTOR = port.A
+RIGHT_MOTOR = port.B
+ARM_LIFT = port.C
+GRIPPER = port.D
+COLOR_L = port.E
+COLOR_R = port.F
+
+<span class="code-comment"># Speed settings</span>
+DRIVE_SPEED = <span class="code-num">600</span>  <span class="code-comment"># degrees/sec</span>
+TURN_SPEED = <span class="code-num">400</span>
+ARM_SPEED = <span class="code-num">300</span>
+
+<span class="code-comment"># Pair motors for easy driving</span>
+motor_pair.pair(motor_pair.PAIR_1, LEFT_MOTOR, RIGHT_MOTOR)
+
+<span class="code-keyword">async def</span> drive_forward(cm):
+    <span class="code-comment"># 1 cm ≈ 36 degrees (large wheel, adjust for your wheel size)</span>
+    degrees = cm * <span class="code-num">36</span>
+    <span class="code-keyword">await</span> motor_pair.move_for_degrees(
+        motor_pair.PAIR_1, degrees, <span class="code-num">0</span>,
+        velocity=DRIVE_SPEED
+    )
+
+<span class="code-keyword">async def</span> turn_right(angle):
+    <span class="code-comment"># Pivot turn right by 'angle' degrees</span>
+    degrees = angle * <span class="code-num">5</span>  <span class="code-comment"># adjust multiplier after testing</span>
+    <span class="code-keyword">await</span> motor_pair.move_for_degrees(
+        motor_pair.PAIR_1, degrees, <span class="code-num">100</span>,
+        velocity=TURN_SPEED
+    )
+
+<span class="code-keyword">async def</span> turn_left(angle):
+    degrees = angle * <span class="code-num">5</span>
+    <span class="code-keyword">await</span> motor_pair.move_for_degrees(
+        motor_pair.PAIR_1, degrees, <span class="code-num">-100</span>,
+        velocity=TURN_SPEED
+    )
+  </div>
+
+  <div class="section-title" style="font-size:16px; margin-top:8px">Gripper Functions</div>
+  <div class="code-block">
+<span class="code-keyword">async def</span> arm_down():
+    <span class="code-keyword">await</span> motor.run_for_degrees(ARM_LIFT, <span class="code-num">90</span>, ARM_SPEED)
+
+<span class="code-keyword">async def</span> arm_up():
+    <span class="code-keyword">await</span> motor.run_for_degrees(ARM_LIFT, <span class="code-num">-90</span>, ARM_SPEED)
+
+<span class="code-keyword">async def</span> gripper_close():
+    <span class="code-comment"># Close gripper to grab object</span>
+    <span class="code-keyword">await</span> motor.run_for_degrees(GRIPPER, <span class="code-num">180</span>, <span class="code-num">200</span>)
+
+<span class="code-keyword">async def</span> gripper_open():
+    <span class="code-comment"># Release object</span>
+    <span class="code-keyword">await</span> motor.run_for_degrees(GRIPPER, <span class="code-num">-180</span>, <span class="code-num">200</span>)
+
+<span class="code-keyword">async def</span> pick_object():
+    <span class="code-keyword">await</span> arm_down()
+    <span class="code-keyword">await</span> gripper_close()
+    <span class="code-keyword">await</span> arm_up()
+
+<span class="code-keyword">async def</span> place_object():
+    <span class="code-keyword">await</span> arm_down()
+    <span class="code-keyword">await</span> gripper_open()
+    <span class="code-keyword">await</span> arm_up()
+  </div>
+
+  <div class="section-title" style="font-size:16px; margin-top:8px">Color Detection</div>
+  <div class="code-block">
+<span class="code-keyword">def</span> read_color_left():
+    <span class="code-keyword">return</span> color_sensor.color(COLOR_L)
+
+<span class="code-keyword">def</span> read_color_right():
+    <span class="code-keyword">return</span> color_sensor.color(COLOR_R)
+
+<span class="code-comment"># Color constants in Spike Prime</span>
+<span class="code-comment"># color.RED, color.BLUE, color.GREEN, color.BLACK, color.WHITE, color.YELLOW</span>
+
+<span class="code-keyword">async def</span> follow_line_until_color(target_color):
+    <span class="code-comment"># Simple line follower - follow black line until target color found</span>
+    <span class="code-keyword">while True</span>:
+        left = color_sensor.reflection(COLOR_L)
+        right = color_sensor.reflection(COLOR_R)
+        error = left - right
+        correction = error * <span class="code-num">2</span>  <span class="code-comment"># P-controller gain</span>
+        motor_pair.move(motor_pair.PAIR_1, <span class="code-num">0</span>,
+                        velocity=DRIVE_SPEED,
+                        steering=correction)
+        <span class="code-keyword">if</span> color_sensor.color(COLOR_L) == target_color:
+            motor_pair.stop(motor_pair.PAIR_1)
+            <span class="code-keyword">break</span>
+        <span class="code-keyword">await</span> runloop.sleep_ms(<span class="code-num">20</span>)
+  </div>
+
+  <div class="tip">
+    <span class="tip-icon">💡</span>
+    <span><strong>Test Karo Har Function Alag Alag!</strong> Pehle drive_forward test karo, phir turns, phir gripper. Sab theek hone ke baad missions ka code likho. Ek baar mein sab karna confusion create karta hai.</span>
+  </div>
+</div>
+
+<!-- TAB 6: STRATEGY -->
+<div id="strategy" class="content">
+  <p class="section-title">Competition Strategy</p>
+
+  <div class="card">
+    <h3>🎯 Recommended Mission Order</h3>
+    <p style="color:var(--muted); font-size:14px; margin-bottom:16px">Points maximize karne ke liye ye order follow karo:</p>
+
+    <div style="display:flex; flex-direction:column; gap:10px">
+      <div style="display:flex; align-items:center; gap:12px; padding:10px; background:rgba(245,158,11,0.08); border-radius:8px; border-left:3px solid var(--yellow)">
+        <span style="font-family:Orbitron; font-size:18px; color:var(--yellow); font-weight:900; min-width:30px">1st</span>
+        <div>
+          <div style="font-weight:700; font-size:14px">Yellow Towers (50 pts)</div>
+          <div style="color:var(--muted); font-size:12px">Start area ke paas hai, easy access. High value mission pehle karo.</div>
+        </div>
+        <span style="margin-left:auto; font-family:Orbitron; font-size:16px; color:var(--yellow)">50</span>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:12px; padding:10px; background:rgba(0,212,255,0.08); border-radius:8px; border-left:3px solid var(--accent)">
+        <span style="font-family:Orbitron; font-size:18px; color:var(--accent); font-weight:900; min-width:30px">2nd</span>
+        <div>
+          <div style="font-weight:700; font-size:14px">Artefacts Museum (60 pts)</div>
+          <div style="color:var(--muted); font-size:12px">Highest scoring mission. 4 artefacts × 15 pts = 60 pts. Color matching zaroori.</div>
+        </div>
+        <span style="margin-left:auto; font-family:Orbitron; font-size:16px; color:var(--accent)">60</span>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:12px; padding:10px; background:rgba(16,185,129,0.08); border-radius:8px; border-left:3px solid var(--green)">
+        <span style="font-family:Orbitron; font-size:18px; color:var(--green); font-weight:900; min-width:30px">3rd</span>
+        <div>
+          <div style="font-weight:700; font-size:14px">Bonus Points — Barriers & Parrot (30 pts)</div>
+          <div style="color:var(--muted); font-size:12px">Sirf unhe touch mat karo — ye points automatically milte hain agar bot careful ho.</div>
+        </div>
+        <span style="margin-left:auto; font-family:Orbitron; font-size:16px; color:var(--green)">30</span>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:12px; padding:10px; background:rgba(124,58,237,0.08); border-radius:8px; border-left:3px solid var(--accent3)">
+        <span style="font-family:Orbitron; font-size:18px; color:#a78bfa; font-weight:900; min-width:30px">4th</span>
+        <div>
+          <div style="font-weight:700; font-size:14px">Red Towers (30 pts)</div>
+          <div style="color:var(--muted); font-size:12px">Red towers sirf move karne hain — no stacking. Relatively easy.</div>
+        </div>
+        <span style="margin-left:auto; font-family:Orbitron; font-size:16px; color:#a78bfa">30</span>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:12px; padding:10px; background:rgba(255,107,53,0.08); border-radius:8px; border-left:3px solid var(--accent2)">
+        <span style="font-family:Orbitron; font-size:18px; color:var(--accent2); font-weight:900; min-width:30px">5th</span>
+        <div>
+          <div style="font-weight:700; font-size:14px">Visitors (40 pts)</div>
+          <div style="color:var(--muted); font-size:12px">Push mechanism se karo ya gripper se. Agar time ho tabhi karo, warna skip.</div>
+        </div>
+        <span style="margin-left:auto; font-family:Orbitron; font-size:16px; color:var(--accent2)">40</span>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:12px; padding:10px; background:rgba(148,163,184,0.05); border-radius:8px; border-left:3px solid var(--muted)">
+        <span style="font-family:Orbitron; font-size:18px; color:var(--muted); font-weight:900; min-width:30px">Last</span>
+        <div>
+          <div style="font-weight:700; font-size:14px">Dirt Particles (20 pts)</div>
+          <div style="color:var(--muted); font-size:12px">Randomly placed — zaroori agar time bache. Side sweeper se easy hota hai.</div>
+        </div>
+        <span style="margin-left:auto; font-family:Orbitron; font-size:16px; color:var(--muted)">20</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card green">
+    <h3>✅ Best Case Total Score Target</h3>
+    <div style="display:flex; justify-content:space-between; align-items:center">
+      <div style="color:var(--muted); font-size:14px">Missions 1–4 complete + Bonus</div>
+      <div style="font-family:Orbitron; font-size:28px; color:var(--green); font-weight:900">170+ pts</div>
+    </div>
+    <div class="prog-bar" style="margin-top:12px">
+      <div class="prog-fill" style="width:74%; background: linear-gradient(to right, var(--green), var(--accent))"></div>
+    </div>
+    <p style="color:var(--muted); font-size:12px; margin-top:6px">170/230 = ~74% — Regional level ke liye strong score</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card orange">
+      <h3>⏱️ Time Management</h3>
+      <ul style="color:var(--muted); font-size:13px; margin-left:16px;">
+        <li style="margin-bottom:5px">Total time: <strong style="color:#fff">3 minutes (180 sec)</strong></li>
+        <li style="margin-bottom:5px">Yellow towers: ~30 sec</li>
+        <li style="margin-bottom:5px">Artefacts: ~60 sec</li>
+        <li style="margin-bottom:5px">Red towers: ~25 sec</li>
+        <li style="margin-bottom:5px">Visitors: ~30 sec</li>
+        <li>Buffer time: ~35 sec</li>
+      </ul>
+    </div>
+    <div class="card purple">
+      <h3>🔁 Practice Plan</h3>
+      <ul style="color:var(--muted); font-size:13px; margin-left:16px;">
+        <li style="margin-bottom:5px">Week 1: Bot build + basic movements</li>
+        <li style="margin-bottom:5px">Week 2: Gripper tuning + mission testing</li>
+        <li style="margin-bottom:5px">Week 3: Full run practice</li>
+        <li style="margin-bottom:5px">Week 4: Consistency drills (10 runs/day)</li>
+        <li>Week 5+: Optimization</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="warning">
+    <span class="tip-icon">⚠️</span>
+    <span><strong>Common Mistakes:</strong> Barriers aur parrot accidentally touch ho jaana — 30 points lost. Gripper zyada force se close karna — artefact damage/slip. Starting position se bhari carefully align karna bohot zaroori hai har run mein.</span>
+  </div>
+</div>
+
+<footer>
+  <p>🤖 WRO 2026 Heritage Heroes — LEGO Spike Prime Construction Guide</p>
+  <p style="margin-top:6px">Made for <span>Junior Category</span> Competitors · Good Luck! 🏆</p>
+</footer>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+</script>
+</body>
+</html>
